@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## FizzBox
+- Box rules (add/remove/fit) live as pure functions in src/lib/flavors.ts with tests in src/test/box.test.ts; why: keeps them testable.
+- Box state lives in a React context (src/lib/box.tsx) persisted to localStorage until checkout/backend exists; why: no backend yet.
