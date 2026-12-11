@@ -1,40 +1,32 @@
-# Fizzbox Flavor Builder
+# FizzBox: Online Shop for a Healthy Soda Brand
 
-Build a responsive web app called "FizzBox", an online shop for a healthy prebiotic soda brand. Use English and prices in euros.
+Live demo: https://fizzbox-flavor-builder.lovable.app
 
-Pages:
+FizzBox is a concept e-commerce web app for a prebiotic soda brand, built with Lovable.
 
-Home: hero section with the headline "Soda that loves your gut", short brand story, 3 featured flavors, and a "Build your box" button
+## Features
 
-Shop: 6 flavors (Elderflower Lemon, Raspberry Rose, Ginger Lime, Peach Mango, Cola Classic, Blueberry Mint). Each card shows a flavor color, name, €2.50 per can, a short description, and a small nutrition panel (calories, sugar, fiber, prebiotic badge)
+**For customers**
+- Browse 6 flavors with nutrition info (calories, sugar, fiber, prebiotic)
+- Build your own 12 or 24-can variety box
+- Buy once or subscribe monthly and save 15%
+- Manage your subscription (pause, resume, cancel) and see past orders
 
-Box builder: choose a 12-pack or 24-pack, add flavors with + and – buttons, show a progress counter like "8/12" and the running total price. Only allow "Continue" when the box is full
+**For businesses (cafes, gyms, shops, restaurants)**
+- Wholesale case prices (24, 48, 96 cans) with volume discounts
+- Request free samples
+- See past orders and reorder in one click
 
-Box summary: list the chosen flavors, quantities, and total price, with an "Edit box" button and a "Checkout" button (checkout will be added later)
+## Why this matters for a drink brand
+Shipping single cans is expensive, so boxes keep order values high. Subscriptions bring repeat customers, and the wholesale side helps the brand grow through local businesses.
 
-Also add a navigation bar, a footer with contact info and social media icons, and friendly empty states.
+## Built with
+- Lovable (React + TypeScript)
+- Supabase (authentication and database, with each user only seeing their own data)
+- Responsive, mobile-first design
 
-Design: fresh, playful, pastel colors per flavor, simple illustrated soda cans in each flavor color (no stock photos), rounded cards, clean modern font, mobile-first. Make sure every page works well on mobile.
+## Next ideas
+- Store locator showing where the drinks are sold
+- Email sign-up with a first-order discount
 
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://fizzbox-flavor-builder.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/709d7a30-12d2-4666-ac04-a3efa54074ab).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
-```
+*Payments are simulated. This is a portfolio project.*
