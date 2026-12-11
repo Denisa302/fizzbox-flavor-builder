@@ -10,13 +10,30 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BuildRouteImport } from './routes/build'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SummaryRouteImport } from './routes/summary'
+import { Route as AuthenticatedBusinessRouteRouteImport } from './routes/_authenticated/_business/route'
+import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
+import { Route as AuthenticatedCheckoutRouteImport } from './routes/_authenticated/checkout'
+import { Route as AuthenticatedBusinessBusinessAccountRouteImport } from './routes/_authenticated/_business/business-account'
+import { Route as AuthenticatedBusinessSamplesRouteImport } from './routes/_authenticated/_business/samples'
+import { Route as AuthenticatedBusinessWholesaleRouteImport } from './routes/_authenticated/_business/wholesale'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BuildRoute = BuildRouteImport.update({
@@ -34,36 +51,124 @@ const SummaryRoute = SummaryRouteImport.update({
   path: '/summary',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedBusinessRouteRoute =
+  AuthenticatedBusinessRouteRouteImport.update({
+    id: '/_business',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedCheckoutRoute = AuthenticatedCheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedBusinessBusinessAccountRoute =
+  AuthenticatedBusinessBusinessAccountRouteImport.update({
+    id: '/business-account',
+    path: '/business-account',
+    getParentRoute: () => AuthenticatedBusinessRouteRoute,
+  } as any)
+const AuthenticatedBusinessSamplesRoute =
+  AuthenticatedBusinessSamplesRouteImport.update({
+    id: '/samples',
+    path: '/samples',
+    getParentRoute: () => AuthenticatedBusinessRouteRoute,
+  } as any)
+const AuthenticatedBusinessWholesaleRoute =
+  AuthenticatedBusinessWholesaleRouteImport.update({
+    id: '/wholesale',
+    path: '/wholesale',
+    getParentRoute: () => AuthenticatedBusinessRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/build': typeof BuildRoute
   '/shop': typeof ShopRoute
   '/summary': typeof SummaryRoute
+  '/account': typeof AuthenticatedAccountRoute
+  '/checkout': typeof AuthenticatedCheckoutRoute
+  '/business-account': typeof AuthenticatedBusinessBusinessAccountRoute
+  '/samples': typeof AuthenticatedBusinessSamplesRoute
+  '/wholesale': typeof AuthenticatedBusinessWholesaleRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/build': typeof BuildRoute
   '/shop': typeof ShopRoute
   '/summary': typeof SummaryRoute
+  '/account': typeof AuthenticatedAccountRoute
+  '/checkout': typeof AuthenticatedCheckoutRoute
+  '/business-account': typeof AuthenticatedBusinessBusinessAccountRoute
+  '/samples': typeof AuthenticatedBusinessSamplesRoute
+  '/wholesale': typeof AuthenticatedBusinessWholesaleRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/build': typeof BuildRoute
   '/shop': typeof ShopRoute
   '/summary': typeof SummaryRoute
+  '/_authenticated/_business': typeof AuthenticatedBusinessRouteRouteWithChildren
+  '/_authenticated/account': typeof AuthenticatedAccountRoute
+  '/_authenticated/checkout': typeof AuthenticatedCheckoutRoute
+  '/_authenticated/_business/business-account': typeof AuthenticatedBusinessBusinessAccountRoute
+  '/_authenticated/_business/samples': typeof AuthenticatedBusinessSamplesRoute
+  '/_authenticated/_business/wholesale': typeof AuthenticatedBusinessWholesaleRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/build' | '/shop' | '/summary'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/build'
+    | '/shop'
+    | '/summary'
+    | '/account'
+    | '/checkout'
+    | '/business-account'
+    | '/samples'
+    | '/wholesale'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/build' | '/shop' | '/summary'
-  id: '__root__' | '/' | '/build' | '/shop' | '/summary'
+  to:
+    | '/'
+    | '/auth'
+    | '/build'
+    | '/shop'
+    | '/summary'
+    | '/account'
+    | '/checkout'
+    | '/business-account'
+    | '/samples'
+    | '/wholesale'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/build'
+    | '/shop'
+    | '/summary'
+    | '/_authenticated/_business'
+    | '/_authenticated/account'
+    | '/_authenticated/checkout'
+    | '/_authenticated/_business/business-account'
+    | '/_authenticated/_business/samples'
+    | '/_authenticated/_business/wholesale'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   BuildRoute: typeof BuildRoute
   ShopRoute: typeof ShopRoute
   SummaryRoute: typeof SummaryRoute
@@ -76,6 +181,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/build': {
@@ -99,11 +218,89 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SummaryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/_business': {
+      id: '/_authenticated/_business'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedBusinessRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/account': {
+      id: '/_authenticated/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/checkout': {
+      id: '/_authenticated/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof AuthenticatedCheckoutRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/_business/business-account': {
+      id: '/_authenticated/_business/business-account'
+      path: '/business-account'
+      fullPath: '/business-account'
+      preLoaderRoute: typeof AuthenticatedBusinessBusinessAccountRouteImport
+      parentRoute: typeof AuthenticatedBusinessRouteRoute
+    }
+    '/_authenticated/_business/samples': {
+      id: '/_authenticated/_business/samples'
+      path: '/samples'
+      fullPath: '/samples'
+      preLoaderRoute: typeof AuthenticatedBusinessSamplesRouteImport
+      parentRoute: typeof AuthenticatedBusinessRouteRoute
+    }
+    '/_authenticated/_business/wholesale': {
+      id: '/_authenticated/_business/wholesale'
+      path: '/wholesale'
+      fullPath: '/wholesale'
+      preLoaderRoute: typeof AuthenticatedBusinessWholesaleRouteImport
+      parentRoute: typeof AuthenticatedBusinessRouteRoute
+    }
   }
 }
 
+interface AuthenticatedBusinessRouteRouteChildren {
+  AuthenticatedBusinessBusinessAccountRoute: typeof AuthenticatedBusinessBusinessAccountRoute
+  AuthenticatedBusinessSamplesRoute: typeof AuthenticatedBusinessSamplesRoute
+  AuthenticatedBusinessWholesaleRoute: typeof AuthenticatedBusinessWholesaleRoute
+}
+
+const AuthenticatedBusinessRouteRouteChildren: AuthenticatedBusinessRouteRouteChildren =
+  {
+    AuthenticatedBusinessBusinessAccountRoute:
+      AuthenticatedBusinessBusinessAccountRoute,
+    AuthenticatedBusinessSamplesRoute: AuthenticatedBusinessSamplesRoute,
+    AuthenticatedBusinessWholesaleRoute: AuthenticatedBusinessWholesaleRoute,
+  }
+
+const AuthenticatedBusinessRouteRouteWithChildren =
+  AuthenticatedBusinessRouteRoute._addFileChildren(
+    AuthenticatedBusinessRouteRouteChildren,
+  )
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBusinessRouteRoute: typeof AuthenticatedBusinessRouteRouteWithChildren
+  AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
+  AuthenticatedCheckoutRoute: typeof AuthenticatedCheckoutRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBusinessRouteRoute: AuthenticatedBusinessRouteRouteWithChildren,
+  AuthenticatedAccountRoute: AuthenticatedAccountRoute,
+  AuthenticatedCheckoutRoute: AuthenticatedCheckoutRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   BuildRoute: BuildRoute,
   ShopRoute: ShopRoute,
   SummaryRoute: SummaryRoute,

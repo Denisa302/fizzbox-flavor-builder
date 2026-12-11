@@ -1,37 +1,46 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Menu, X, Instagram, Facebook, Twitter, Mail, Phone, MapPin } from "lucide-react";
+import { Menu, X, Instagram, Facebook, Twitter, Mail, MapPin } from "lucide-react";
 import { useBox } from "@/lib/box";
+import { useAuth } from "@/hooks/use-auth";
 import { boxCount } from "@/lib/flavors";
 
-const links = [
-  { to: "/", label: "Home" },
-  { to: "/shop", label: "Shop" },
-  { to: "/build", label: "Build your box" },
-] as const;
+type NavLink = { to: "/" | "/shop" | "/build" | "/account" | "/wholesale" | "/samples" | "/business-account"; label: string };
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const { items, size } = useBox();
+  const { user, type, signOut } = useAuth();
   const count = boxCount(items);
+  const links: NavLink[] =
+    type === "business"
+      ? [{ to: "/", label: "Home" }, { to: "/shop", label: "Shop" }, { to: "/wholesale", label: "Wholesale" }, { to: "/samples", label: "Samples" }, { to: "/business-account", label: "Business account" }]
+      : [{ to: "/", label: "Home" }, { to: "/shop", label: "Shop" }, { to: "/build", label: "Build your box" }, ...(user ? [{ to: "/account" as const, label: "My account" }] : [])];
+  const boxBtn = type !== "business";
+  const close = () => setOpen(false);
+  const authBtn = user
+    ? <button onClick={() => { close(); void signOut(); }} className="rounded-xl px-3 py-2 text-left font-medium text-muted-foreground hover:text-foreground">Log out</button>
+    : <Link to="/auth" onClick={close} className="rounded-xl px-3 py-2 font-medium text-muted-foreground hover:text-foreground">Log in</Link>;
   return (
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link to="/" className="font-display text-2xl font-bold text-primary">Fizz<span className="text-foreground">Box</span></Link>
-        <div className="hidden items-center gap-6 md:flex">
+        <div className="hidden items-center gap-5 md:flex">
           {links.map((l) => (
             <Link key={l.to} to={l.to} className="font-medium text-muted-foreground hover:text-foreground" activeProps={{ className: "text-foreground" }} activeOptions={{ exact: true }}>{l.label}</Link>
           ))}
-          <Link to="/summary" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">My box {count}/{size}</Link>
+          {authBtn}
+          {boxBtn && <Link to="/summary" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">My box {count}/{size}</Link>}
         </div>
         <button className="md:hidden" aria-label="Toggle menu" onClick={() => setOpen(!open)}>{open ? <X /> : <Menu />}</button>
       </nav>
       {open && (
         <div className="flex flex-col gap-1 border-t px-4 py-3 md:hidden">
           {links.map((l) => (
-            <Link key={l.to} to={l.to} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2 font-medium hover:bg-muted">{l.label}</Link>
+            <Link key={l.to} to={l.to} onClick={close} className="rounded-xl px-3 py-2 font-medium hover:bg-muted">{l.label}</Link>
           ))}
-          <Link to="/summary" onClick={() => setOpen(false)} className="rounded-xl bg-primary px-3 py-2 font-semibold text-primary-foreground">My box {count}/{size}</Link>
+          {authBtn}
+          {boxBtn && <Link to="/summary" onClick={close} className="rounded-xl bg-primary px-3 py-2 font-semibold text-primary-foreground">My box {count}/{size}</Link>}
         </div>
       )}
     </header>
@@ -49,8 +58,7 @@ export function Footer() {
         <div className="space-y-2 text-sm">
           <h4 className="font-display font-semibold">Contact</h4>
           <p className="flex items-center gap-2"><Mail className="size-4 shrink-0" /> hello@fizzbox.eu</p>
-          <p className="flex items-center gap-2"><Phone className="size-4 shrink-0" /> +31 20 123 4567</p>
-          <p className="flex items-center gap-2"><MapPin className="size-4 shrink-0" /> Keizersgracht 100, Amsterdam</p>
+          <p className="flex items-center gap-2"><MapPin className="size-4 shrink-0" /> Stockholm, Sweden</p>
         </div>
         <div>
           <h4 className="font-display text-sm font-semibold">Follow us</h4>

@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { toast } from "sonner";
+import { useNavigate } from "@tanstack/react-router";
+import { useAuth } from "@/hooks/use-auth";
 import { SodaCan } from "@/components/SodaCan";
 import { EmptyState } from "@/components/Layout";
 import { useBox } from "@/lib/box";
@@ -21,6 +22,8 @@ export const Route = createFileRoute("/summary")({
 
 function Summary() {
   const { items, size } = useBox();
+  const { user } = useAuth();
+  const navigate = useNavigate();
   const count = boxCount(items);
   const chosen = FLAVORS.filter((f) => (items[f.id] ?? 0) > 0);
 
@@ -59,7 +62,7 @@ function Summary() {
           </div>
           <div className="mt-6 grid gap-3 sm:grid-cols-2">
             <Link to="/build" className="rounded-full bg-muted px-6 py-3 text-center font-semibold">Edit box</Link>
-            <button disabled={count < size} onClick={() => toast("Checkout is coming soon! 🫧")}
+            <button disabled={count < size} onClick={() => void (user ? navigate({ to: "/checkout" }) : navigate({ to: "/auth", search: { redirect: "/summary" } }))}
               className="rounded-full bg-primary px-6 py-3 font-semibold text-primary-foreground disabled:opacity-40">Checkout</button>
           </div>
         </div>

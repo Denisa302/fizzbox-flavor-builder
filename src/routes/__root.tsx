@@ -13,6 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { BoxProvider } from "@/lib/box";
+import { AuthProvider } from "@/hooks/use-auth";
 import { Navbar, Footer } from "@/components/Layout";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -128,6 +129,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+      <AuthProvider>
       <BoxProvider>
         <div className="flex min-h-screen flex-col">
           <Navbar />
@@ -138,6 +140,7 @@ function RootComponent() {
         </div>
         <Toaster />
       </BoxProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
