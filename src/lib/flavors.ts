@@ -53,3 +53,21 @@ export function fitToSize(items: Record<string, number>, size: BoxSize) {
   }
   return next;
 }
+
+export const SUBSCRIPTION_DISCOUNT = 0.15;
+export const WHOLESALE_CASES = [
+  { size: 24, discount: 0.1 },
+  { size: 48, discount: 0.15 },
+  { size: 96, discount: 0.2 },
+] as const;
+export type CaseSize = (typeof WHOLESALE_CASES)[number]["size"];
+
+const round2 = (n: number) => Math.round(n * 100) / 100;
+export const oncePrice = (cans: number) => round2(cans * PRICE_PER_CAN);
+export const subscriptionPrice = (cans: number) => round2(cans * PRICE_PER_CAN * (1 - SUBSCRIPTION_DISCOUNT));
+export function casePrice(size: CaseSize) {
+  const c = WHOLESALE_CASES.find((x) => x.size === size);
+  return round2(size * PRICE_PER_CAN * (1 - (c?.discount ?? 0)));
+}
+
+export const flavorName = (id: string) => FLAVORS.find((f) => f.id === id)?.name ?? id;
